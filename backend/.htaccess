@@ -1,0 +1,5 @@
+PassengerEnabled on
+PassengerAppRoot /home/mglawyerscom/public_html/proyecto-abogados/backend
+PassengerAppType node
+PassengerStartupFile server.js
+

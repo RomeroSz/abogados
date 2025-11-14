@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MG LAWYERS - Panel de Administración</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-blue: #0303b5;
+            --medium-dark-blue: #1a3dd1;
+            --vibrant-blue: #3a9af0;
+            --sky-blue: #006fd9;
+            --light-blue: #5bb4f8;
+            --very-light-blue: #6dc2fc;
+            --white: #ffffff;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-400: #ced4da;
+            --gray-500: #adb5bd;
+            --gray-600: #6c757d;
+            --gray-700: #495057;
+            --gray-800: #343a40;
+            --gray-900: #212529;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--gray-100);
+            color: var(--gray-800);
+        }
+
+        .header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--dark-blue);
+        }
+
+        .logo-icon {
+            position: relative;
+            width: 40px;
+            height: 40px;
+        }
+
+        .logo-m, .logo-g {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, var(--dark-blue), var(--vibrant-blue));
+            border-radius: 4px;
+        }
+
+        .logo-m {
+            left: 0;
+            top: 0;
+            clip-path: polygon(0 0, 100% 0, 80% 50%, 100% 100%, 0 100%);
+        }
+
+        .logo-g {
+            right: 0;
+            bottom: 0;
+            clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%, 0 50%);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--vibrant-blue);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--dark-blue);
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            color: var(--dark-blue);
+            font-weight: 700;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .team-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .member-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--light-blue), var(--vibrant-blue));
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .member-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark-blue);
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .member-position {
+            color: var(--vibrant-blue);
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .member-description {
+            color: var(--gray-600);
+            text-align: center;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .member-actions {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: slideDown 0.3s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--dark-blue);
+            font-weight: 600;
+        }
+
+        .close {
+            color: var(--gray-500);
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close:hover {
+            color: var(--gray-800);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--gray-700);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--gray-300);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--vibrant-blue);
+            box-shadow: 0 0 0 3px rgba(58, 154, 240, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 1.5rem;
+        }
+
+        .btn-secondary {
+            background: var(--gray-500);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-600);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--gray-500);
+        }
+
+        .empty-state h3 {
+            margin-bottom: 1rem;
+            color: var(--gray-600);
+        }
+
+        .search-section {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .search-bar {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 2px solid var(--gray-300);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--vibrant-blue);
+            box-shadow: 0 0 0 3px rgba(58, 154, 240, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-500);
+            font-size: 1.2rem;
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .filter-options select {
+            padding: 10px 15px;
+            border: 2px solid var(--gray-300);
+            border-radius: 5px;
+            font-size: 0.9rem;
+            background: var(--white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-options select:focus {
+            outline: none;
+            border-color: var(--vibrant-blue);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: var(--gray-500);
+        }
+
+        .no-results h3 {
+            margin-bottom: 1rem;
+            color: var(--gray-600);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            border: 3px solid var(--gray-300);
+            border-top: 3px solid var(--vibrant-blue);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 5px;
+            color: var(--white);
+            font-weight: 600;
+            z-index: 1001;
+            animation: slideInRight 0.3s ease;
+        }
+
+        .notification.success {
+            background: var(--success);
+        }
+
+        .notification.error {
+            background: var(--danger);
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+            
+            .modal-content {
+                margin: 10% auto;
+                width: 95%;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <img src="../images/titulo-removebg-preview.png" alt="MG LAWYERS Logo" class="logo-image" style="height: 40px; width: auto;">
+            <span>MG LAWYERS - Admin</span>
+        </div>
+        <div class="header-actions">
+            <a href="../index.html" class="btn btn-secondary">Ver Sitio</a>
+            <button class="btn btn-danger" onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Gestión del Equipo</h1>
+            <button class="btn btn-primary" onclick="openAddModal()">+ Agregar Miembro</button>
+        </div>
+
+        <!-- Barra de búsqueda y filtros -->
+        <div class="search-section">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Buscar por nombre, posición o descripción..." onkeyup="filterTeamMembers()">
+                <span class="search-icon">🔍</span>
+            </div>
+            <div class="filter-options">
+                <select id="filterPosition" onchange="filterTeamMembers()">
+                    <option value="">Todas las posiciones</option>
+                    <option value="Socio Fundador">Socio Fundador</option>
+                    <option value="Gerente General">Gerente General</option>
+                    <option value="Socio Corporativo">Socio Corporativo</option>
+                    <option value="Director">Director</option>
+                    <option value="Abogado">Abogado</option>
+                    <option value="Administración">Administración</option>
+                </select>
+                <button class="btn btn-secondary" onclick="clearFilters()">Limpiar Filtros</button>
+            </div>
+        </div>
+
+        <div id="teamContainer">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p>Cargando equipo...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para agregar/editar miembro -->
+    <div id="memberModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Agregar Miembro</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <form id="memberForm">
+                <input type="hidden" id="memberId" name="id">
+                
+                <div class="form-group">
+                    <label for="name">Nombre Completo</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="position">Posición</label>
+                    <input type="text" id="position" name="position" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Descripción</label>
+                    <textarea id="description" name="description" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="experience">Experiencia (opcional)</label>
+                    <textarea id="experience" name="experience" placeholder="Ej: Experiencia: Socio Director de Despacho de Abogados Brice Marín Oráa (BMO) 2006-2024"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="linkedin">LinkedIn (opcional)</label>
+                    <input type="url" id="linkedin" name="linkedin">
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="submitBtn">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let teamMembers = [];
+        let filteredMembers = [];
+        let editingId = null;
+
+        // Check authentication
+        if (!localStorage.getItem('adminToken')) {
+            window.location.href = 'login.html';
+        }
+
+        // Load team members
+        async function loadTeamMembers() {
+            try {
+                const response = await fetch('/api/team', {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('adminToken')}`
+                    }
+                });
+                
+                if (response.ok) {
+                    teamMembers = await response.json();
+                    filteredMembers = [...teamMembers];
+                    renderTeamMembers();
+                } else if (response.status === 401) {
+                    logout();
+                } else {
+                    showNotification('Error al cargar el equipo', 'error');
+                }
+            } catch (error) {
+                showNotification('Error de conexión', 'error');
+            }
+        }
+
+        // Filter team members
+        function filterTeamMembers() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            const filterPosition = document.getElementById('filterPosition').value.toLowerCase().trim();
+            
+            filteredMembers = teamMembers.filter(member => {
+                const matchesSearch = !searchTerm || 
+                    member.name.toLowerCase().includes(searchTerm) ||
+                    member.position.toLowerCase().includes(searchTerm) ||
+                    member.description.toLowerCase().includes(searchTerm) ||
+                    (member.email && member.email.toLowerCase().includes(searchTerm));
+                
+                const matchesPosition = !filterPosition || 
+                    member.position.toLowerCase().includes(filterPosition);
+                
+                return matchesSearch && matchesPosition;
+            });
+            
+            renderTeamMembers();
+        }
+
+        // Clear filters
+        function clearFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('filterPosition').value = '';
+            filteredMembers = [...teamMembers];
+            renderTeamMembers();
+        }
+
+        // Render team members
+        function renderTeamMembers() {
+            const container = document.getElementById('teamContainer');
+            
+            if (filteredMembers.length === 0) {
+                if (teamMembers.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <h3>No hay miembros en el equipo</h3>
+                            <p>Haz clic en "Agregar Miembro" para comenzar</p>
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = `
+                        <div class="no-results">
+                            <h3>No se encontraron resultados</h3>
+                            <p>Intenta con otros términos de búsqueda o filtros</p>
+                        </div>
+                    `;
+                }
+                return;
+            }
+
+            container.innerHTML = filteredMembers.map(member => {
+                const initials = member.name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+                return `
+                <div class="team-card">
+                    <div class="member-photo">
+                        ${initials}
+                    </div>
+                    <h3 class="member-name">${member.name}</h3>
+                    <p class="member-position">${member.position}</p>
+                    <p class="member-description">${member.description}</p>
+                    ${member.email ? `<p style="color: var(--gray-500); font-size: 0.9rem; text-align: center; margin-bottom: 0.5rem;">${member.email}</p>` : ''}
+                    <div class="member-actions">
+                        <button class="btn btn-primary btn-sm" onclick="editMember(${member.id})">Editar</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteMember(${member.id})">Eliminar</button>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+
+        // Open add modal
+        function openAddModal() {
+            editingId = null;
+            document.getElementById('modalTitle').textContent = 'Agregar Miembro';
+            document.getElementById('memberForm').reset();
+            document.getElementById('memberId').value = '';
+            document.getElementById('submitBtn').textContent = 'Guardar';
+            document.getElementById('memberModal').style.display = 'block';
+        }
+
+        // Edit member
+        function editMember(id) {
+            const member = teamMembers.find(m => m.id === id);
+            if (!member) return;
+
+            editingId = id;
+            document.getElementById('modalTitle').textContent = 'Editar Miembro';
+            document.getElementById('memberId').value = member.id;
+            document.getElementById('name').value = member.name;
+            document.getElementById('position').value = member.position;
+            document.getElementById('description').value = member.description || '';
+            document.getElementById('experience').value = member.experience || '';
+            document.getElementById('email').value = member.email || '';
+            document.getElementById('linkedin').value = member.linkedin || '';
+            document.getElementById('submitBtn').textContent = 'Actualizar';
+            document.getElementById('memberModal').style.display = 'block';
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('memberModal').style.display = 'none';
+        }
+
+        // Submit form
+        document.getElementById('memberForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Asegurar que experience esté incluido
+            if (!data.experience) {
+                data.experience = '';
+            }
+            
+            try {
+                const url = editingId ? `/api/team/${editingId}` : '/api/team';
+                const method = editingId ? 'PUT' : 'POST';
+                
+                const response = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('adminToken')}`
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                if (response.ok) {
+                    showNotification(editingId ? 'Miembro actualizado' : 'Miembro agregado', 'success');
+                    closeModal();
+                    await loadTeamMembers();
+                    // Limpiar filtros después de agregar/editar
+                    clearFilters();
+                } else if (response.status === 401) {
+                    logout();
+                } else {
+                    const errorData = await response.json();
+                    showNotification(errorData.message || 'Error al guardar', 'error');
+                }
+            } catch (error) {
+                showNotification('Error de conexión', 'error');
+            }
+        });
+
+        // Delete member
+        async function deleteMember(id) {
+            if (!confirm('¿Estás seguro de que quieres eliminar este miembro?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/team/${id}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('adminToken')}`
+                    }
+                });
+                
+                if (response.ok) {
+                    showNotification('Miembro eliminado', 'success');
+                    await loadTeamMembers();
+                    // Actualizar filtros después de eliminar
+                    filterTeamMembers();
+                } else if (response.status === 401) {
+                    logout();
+                } else {
+                    const errorData = await response.json();
+                    showNotification(errorData.message || 'Error al eliminar', 'error');
+                }
+            } catch (error) {
+                showNotification('Error de conexión', 'error');
+            }
+        }
+
+        // Logout
+        function logout() {
+            localStorage.removeItem('adminToken');
+            window.location.href = 'login.html';
+        }
+
+        // Show notification
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('memberModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Load team members on page load
+        loadTeamMembers();
+    </script>
+</body>
+</html>
